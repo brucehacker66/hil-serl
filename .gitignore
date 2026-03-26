@@ -1,0 +1,6 @@
+/data
+/data/*
+/dynamics_ckpt/*
+/dynamics_ckpt_dim32/*
+/dynamics_ckpt_v3_dim32/*
+/dynamics_ckpt_v3/*

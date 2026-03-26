@@ -1,0 +1,58 @@
+# environment.yaml
+# Conda environment for HIL-SERL latent dynamics simulator
+# Usage: conda env create -f environment.yaml
+#        conda activate hilserl
+name: hilserl
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+    # --- JAX with CUDA (must be installed first) ---
+    - "jax[cuda12_pip]==0.4.35"
+
+    # --- Core RL / neural network stack ---
+    - "flax>=0.8.0"
+    - "optax>=0.1.5"
+    - "chex>=0.1.85"
+    - "distrax>=0.1.2"
+    - "ml_collections>=0.1.0"
+
+    # --- Environment ---
+    - "gymnasium==0.29.1"
+
+    # --- Data / math ---
+    - "numpy>=1.24.3"
+    - "scipy==1.11.4"
+    - "scikit-learn>=1.3.0"         # PCA for latent feature reduction (M1)
+
+    # --- Vision ---
+    - "opencv-python"
+    - "imageio>=2.31.1"
+    - "moviepy>=1.0.3"
+
+    # --- Logging / experiment tracking ---
+    - "wandb>=0.12.14"
+    - "matplotlib"
+    - "tqdm>=4.60.0"
+
+    # --- TensorFlow (used by existing reward classifier) ---
+    - "tensorflow>=2.15.0"
+    - "tensorflow_probability>=0.23.0"
+    - "tf-keras"
+
+    # --- Misc ---
+    - "absl-py>=0.12.0"
+    - "einops>=0.6.1"
+    - "pynput"
+    - "natsort"
+    - "pre-commit==3.3.3"
+    - "lz4"
+    - "zmq"
+
+    # --- HIL-SERL packages (editable installs, done separately) ---
+    # Install after env creation:
+    #   cd serl_launcher && pip install -e . && cd ..
+    #   cd serl_robot_infra && pip install -e . && cd ..  (or --no-deps without robot hardware)
